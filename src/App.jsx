@@ -5,6 +5,7 @@ import Modal from './components/Modal.jsx';
 import DeleteConfirmation from './components/DeleteConfirmation.jsx';
 import logoImg from './assets/logo.png';
 import AvailablePlaces from './components/AvailablePlaces.jsx';
+import { updateUserPlaces } from './http.js';
 
 function App() {
   const selectedPlace = useRef();
@@ -32,6 +33,9 @@ function App() {
       }
       return [selectedPlace, ...prevPickedPlaces];
     });
+
+    // updateUserPlaces(userPlaces); 이렇게 하면 업데이트 되기 이전의 userPlaces가 전달됨 (최신 X)
+    updateUserPlaces([selectedPlace, ...userPlaces]);
   }
 
   const handleRemovePlace = useCallback(async function handleRemovePlace() {
